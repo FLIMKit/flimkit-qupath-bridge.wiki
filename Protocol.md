@@ -1,6 +1,8 @@
 # Protocol
 
-Localhost HTTP with a bearer token. The same protocol as [flimkit-fiji-bridge](https://github.com/FLIMKit/flimkit-fiji-bridge), where it was designed and first implemented, so a client written against one works against the other.
+Localhost HTTP with a bearer token. The endpoint shapes come from [flimkit-fiji-bridge](https://github.com/FLIMKit/flimkit-fiji-bridge), where they were designed and first implemented.
+
+The two are no longer interchangeable. They report different protocol identifiers, and this one adds a discovery file for pairing and refuses requests whose `Host` header is not localhost. A client written for one needs those three differences accounted for before it will work against the other.
 
 `protocol` is `flimkit-qupath` and `protocol_version` is 1.
 
