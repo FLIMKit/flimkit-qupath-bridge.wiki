@@ -36,6 +36,12 @@ QuPath uses JTS, which refuses polygons that are not topologically valid, and it
 
 FLIMKit repairs self-intersecting freehand outlines to their outer boundary on export, and marks those features with `repaired: self-intersecting`. If you are seeing this with a payload from somewhere else, check the rings are closed and do not cross themselves.
 
+## The alignment extension will not open the FLIMKit images
+
+It does not accept 32-bit float, and both the intensity and lifetime maps are served as 32-bit float so that real photon counts and real nanoseconds survive the trip.
+
+Align on a 16-bit intensity image of the same field of view instead. The transform is valid for the FLIM images too, because they share the pixel grid. See [Co-registration](Co-registration).
+
 ## The lifetime image looks blank in QuPath
 
 It is a 32-bit float image whose values are nanoseconds, typically between 0 and 5, with NaN wherever a pixel fell below the photon threshold. QuPath's default display range may not suit it. Adjust the brightness and contrast, or set the display range to the actual data range.
